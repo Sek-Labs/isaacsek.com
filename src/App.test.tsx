@@ -274,6 +274,58 @@ describe("Isaac Sek personal site", () => {
     });
   });
 
+  // SEK-75 — Japanese visual refresh and current-role/social prominence
+  describe("hero and header profile details", () => {
+    it("shows Isaac's current Robinhood role in the hero while preserving the eyebrow", () => {
+      const { container } = render(<App />);
+
+      const heroSection = container.querySelector("#top");
+      expect(heroSection).not.toBeNull();
+
+      const scoped = within(heroSection as HTMLElement);
+      expect(
+        scoped.getByText("Software Engineer at Robinhood", { exact: true })
+      ).toBeVisible();
+      expect(
+        heroSection!.querySelector("p.eyebrow")
+      ).toHaveTextContent(/^Software engineer building in public$/);
+    });
+
+    it("prominently links to LinkedIn from both the header and hero", () => {
+      const { container } = render(<App />);
+
+      const header = screen.getByRole("banner");
+      const heroSection = container.querySelector("#top");
+      expect(heroSection).not.toBeNull();
+
+      const linkedInLinks = [
+        within(header).getByRole("link", { name: /linkedin/i }),
+        within(heroSection as HTMLElement).getByRole("link", {
+          name: /linkedin/i,
+        }),
+      ];
+
+      for (const link of linkedInLinks) {
+        expect(link).toHaveAttribute(
+          "href",
+          "https://www.linkedin.com/in/isaacsek/"
+        );
+        expect(link).toHaveAttribute("target", "_blank");
+        expect(link.getAttribute("rel") ?? "").toMatch(/\bnoopener\b/);
+        expect(link.getAttribute("rel") ?? "").toMatch(/\bnoreferrer\b/);
+      }
+    });
+
+    it("keeps the decorative Japanese hero art out of the accessibility tree", () => {
+      const { container } = render(<App />);
+
+      const heroArt = container.querySelector(
+        '#top svg[aria-hidden="true"][focusable="false"]'
+      );
+      expect(heroArt).toBeInTheDocument();
+    });
+  });
+
   // ST-3 — Build-in-public links surface (#follow)
   describe("follow links surface (#follow)", () => {
     it("renders a #follow section inside <main>", () => {
@@ -314,6 +366,25 @@ describe("Isaac Sek personal site", () => {
       const followSection = container.querySelector("#follow");
       expect(followSection).not.toBeNull();
       expect(followSection!.textContent).not.toMatch(/Sek Labs/i);
+    });
+
+    it("includes the exact LinkedIn profile link and opens it safely", () => {
+      const { container } = render(<App />);
+
+      const followSection = container.querySelector("#follow");
+      expect(followSection).not.toBeNull();
+
+      const linkedInLink = within(followSection as HTMLElement).getByRole(
+        "link",
+        { name: /linkedin/i }
+      );
+      expect(linkedInLink).toHaveAttribute(
+        "href",
+        "https://www.linkedin.com/in/isaacsek/"
+      );
+      expect(linkedInLink).toHaveAttribute("target", "_blank");
+      expect(linkedInLink.getAttribute("rel") ?? "").toMatch(/\bnoopener\b/);
+      expect(linkedInLink.getAttribute("rel") ?? "").toMatch(/\bnoreferrer\b/);
     });
 
     it("does not add the follow links to the #work product grid", () => {

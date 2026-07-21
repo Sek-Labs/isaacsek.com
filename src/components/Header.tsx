@@ -10,6 +10,14 @@ function Header() {
         <a href="#work">Work</a>
         <a href="#follow">Follow</a>
         <a href="#contact">Contact</a>
+        <a
+          className="nav-linkedin"
+          href="https://www.linkedin.com/in/isaacsek/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          LinkedIn <span aria-hidden="true">↗</span>
+        </a>
       </nav>
     </header>
   );
