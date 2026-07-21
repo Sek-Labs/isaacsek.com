@@ -9,6 +9,14 @@ function Follow() {
       </p>
       <div className="follow-links">
         <a
+          className="button primary"
+          href="https://www.linkedin.com/in/isaacsek/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          LinkedIn <span aria-hidden="true">↗</span>
+        </a>
+        <a
           className="button secondary"
           href="https://x.com/isaacsek"
           target="_blank"
