@@ -276,7 +276,7 @@ describe("Isaac Sek personal site", () => {
 
   // SEK-75 — Japanese visual refresh and current-role/social prominence
   describe("hero and header profile details", () => {
-    it("shows Isaac's current Robinhood role in the hero while preserving the eyebrow", () => {
+    it("shows Isaac's software engineer role in the hero while preserving the eyebrow", () => {
       const { container } = render(<App />);
 
       const heroSection = container.querySelector("#top");
@@ -284,7 +284,7 @@ describe("Isaac Sek personal site", () => {
 
       const scoped = within(heroSection as HTMLElement);
       expect(
-        scoped.getByText("Software Engineer at Robinhood", { exact: true })
+        scoped.getByText("Software Engineer", { exact: true })
       ).toBeVisible();
       expect(
         heroSection!.querySelector("p.eyebrow")

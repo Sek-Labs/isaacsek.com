@@ -6,7 +6,7 @@ function Hero() {
       <div className="hero-inner">
         <div className="hero-content">
           <p className="eyebrow">Software engineer building in public</p>
-          <p className="role-badge">Software Engineer at Robinhood</p>
+          <p className="role-badge">Software Engineer</p>
           <h1>Founder shipping small, practical bets in public.</h1>
           <p className="hero-copy">
             I'm Isaac Sek, a software engineer in New York building a portfolio of
